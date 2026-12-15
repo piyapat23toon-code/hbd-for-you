@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="จดหมายและสมุดภาพความทรงจำวันเกิด">
+  <meta name="theme-color" content="#FFFDFD">
+  <title>Happy Birthday — จดหมายเล็กๆ ถึงเธอ</title>
+
+  <!-- Google Fonts: Editorial Serif + Warm Thai Sans + Handwritten Accent -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Sans+Thai:wght@300;400;500&family=Mali:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="envelope-locked">
+  <!-- Subtle tactile cotton-paper grain overlay -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Soft drifting rose petals canvas (triggered on candle blow) -->
+  <canvas id="petals-canvas" class="petals-canvas" aria-hidden="true"></canvas>
+
+  <!-- ======================================================================
+       OPENING: INTERACTIVE WAX-SEAL ENVELOPE
+       ====================================================================== -->
+  <section id="envelope-screen" class="envelope-screen" aria-label="ซองจดหมายอวยพรวันเกิด">
+    <div class="envelope-stage">
+      <p class="envelope-meta" id="envelope-issue"></p>
+
+      <div
+        id="envelope-trigger"
+        class="envelope-wrapper"
+        role="button"
+        tabindex="0"
+        aria-label="เปิดซองจดหมายวันเกิด"
+      >
+        <div class="envelope-shadow" aria-hidden="true"></div>
+
+        <div class="envelope-body">
+          <!-- Inner cream letter preview that slides up when opened -->
+          <div class="envelope-letter-peek" aria-hidden="true">
+            <span class="peek-date" id="envelope-peek-date"></span>
+            <span class="peek-title">Happy Birthday</span>
+            <span class="peek-line"></span>
+            <span class="peek-line short"></span>
+          </div>
+
+          <!-- Envelope back pocket + side folds -->
+          <div class="envelope-back" aria-hidden="true"></div>
+          <div class="envelope-fold-left" aria-hidden="true"></div>
+          <div class="envelope-fold-right" aria-hidden="true"></div>
+          <div class="envelope-fold-bottom" aria-hidden="true"></div>
+
+          <!-- Top triangular flap -->
+          <div class="envelope-flap" aria-hidden="true"></div>
+
+          <!-- Handwritten address tag on front-bottom -->
+          <div class="envelope-address">
+            <span class="envelope-to-label" id="envelope-to-label">ถึงเธอ,</span>
+            <span class="envelope-recipient" id="envelope-recipient"></span>
+          </div>
+
+          <!-- Dusty rose wax seal -->
+          <div class="wax-seal" aria-hidden="true">
+            <svg viewBox="0 0 84 84" class="wax-seal-svg" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Organic hand-pressed wax silhouette -->
+              <path
+                d="M42 4.5C50.4 3.8 59.3 6.8 66.2 12.2C73 17.5 78.4 25.5 79.4 34.4C80.5 43.8 78.2 53.7 72.5 61.5C66.9 69.2 58.3 75.8 48.7 78.2C39.3 80.5 29.1 78.6 21 73.1C12.9 67.6 6.6 58.9 5.2 49.2C3.8 39.5 6.4 28.8 12.5 20.8C18.6 12.8 28.2 6.8 37.9 4.9C39.3 4.6 40.6 4.6 42 4.5Z"
+                fill="url(#waxGrad)"
+              />
+              <!-- Debossed inner ring -->
+              <circle cx="42" cy="42" r="27" stroke="#F8D8E0" stroke-opacity="0.7" stroke-width="1.2" />
+              <circle cx="42" cy="42" r="24" stroke="#B76A7C" stroke-opacity="0.45" stroke-width="0.9" />
+              <!-- Tiny botanical dots around inner ring -->
+              <circle cx="42" cy="18" r="1.2" fill="#FFFDFD" fill-opacity="0.75" />
+              <circle cx="42" cy="66" r="1.2" fill="#FFFDFD" fill-opacity="0.75" />
+              <defs>
+                <radialGradient id="waxGrad" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(31 28) rotate(50) scale(56)">
+                  <stop stop-color="#EBA9B8" />
+                  <stop offset="0.62" stop-color="#E295A7" />
+                  <stop offset="1" stop-color="#C9798C" />
+                </radialGradient>
+              </defs>
+            </svg>
+            <span class="wax-seal-initial" id="wax-seal-initial">H</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="envelope-hint" id="envelope-hint">แตะตราครั่งเพื่อเปิดซองจดหมาย</p>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       MAIN EDITORIAL SCRAPBOOK PAGE
+       ====================================================================== -->
+  <main id="main-content" class="main-content" aria-hidden="true">
+
+    <!-- 1. HERO BANNER (2000 x 900 px · 20:9 aspect ratio with soft bottom fade) -->
+    <header class="hero-section">
+      <div class="hero-banner-frame">
+        <img
+          id="hero-banner-img"
+          class="hero-banner-img"
+          src="images/banner.jpg"
+          alt="แบนเนอร์วันเกิด"
+          width="2000"
+          height="900"
+        >
+        <div class="hero-banner-fade" aria-hidden="true"></div>
+      </div>
+
+      <div class="hero-caption-block reveal-item">
+        <div class="editorial-meta-row">
+          <span id="hero-issue">Special Edition · For You</span>
+          <span class="meta-dot" aria-hidden="true"></span>
+          <span id="hero-date">15 December 2026</span>
+        </div>
+
+        <h1 class="hero-title-en" id="hero-title-en">Happy Birthday</h1>
+        <p class="hero-recipient-line">
+          <span class="hero-for-prefix">for</span>
+          <span id="hero-recipient-name">คนเก่งของเค้า</span>
+        </p>
+        <p class="hero-subtitle-th" id="hero-subtitle-th"></p>
+
+        <!-- Minimal fine-line botanical divider -->
+        <div class="hairline-ornament" aria-hidden="true">
+          <svg viewBox="0 0 220 22" width="220" height="22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="0" y1="11" x2="86" y2="11" stroke="#E295A7" stroke-opacity="0.55" stroke-width="0.8" />
+            <path d="M110 4C112 8.2 114.5 10 119 11C114.5 12 112 13.8 110 18C108 13.8 105.5 12 101 11C105.5 10 108 8.2 110 4Z" stroke="#E295A7" stroke-width="0.9" fill="#FCEEF2" />
+            <circle cx="94" cy="11" r="1.4" fill="#E295A7" fill-opacity="0.65" />
+            <circle cx="126" cy="11" r="1.4" fill="#E295A7" fill-opacity="0.65" />
+            <line x1="134" y1="11" x2="220" y2="11" stroke="#E295A7" stroke-opacity="0.55" stroke-width="0.8" />
+          </svg>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. EDITORIAL BIRTHDAY LETTER -->
+    <section class="letter-section" aria-labelledby="letter-heading">
+      <div class="container-narrow">
+        <p class="section-kicker reveal-item" id="letter-kicker">01 — A Letter For You</p>
+
+        <article class="letter-paper reveal-item">
+          <!-- Delicate corner hairline brackets (stationery style) -->
+          <span class="paper-corner tl" aria-hidden="true"></span>
+          <span class="paper-corner tr" aria-hidden="true"></span>
+          <span class="paper-corner bl" aria-hidden="true"></span>
+          <span class="paper-corner br" aria-hidden="true"></span>
+
+          <div class="letter-date-stamp" id="letter-date-stamp"></div>
+          <h2 class="letter-salutation" id="letter-heading"></h2>
+
+          <div class="letter-body" id="letter-body"></div>
+
+          <blockquote class="letter-quote" id="letter-quote" hidden></blockquote>
+
+          <footer class="letter-signoff">
+            <span class="letter-closing-label" id="letter-closing-label"></span>
+            <span class="letter-sender" id="letter-sender"></span>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+    <!-- Hairline section separator -->
+    <div class="section-divider" aria-hidden="true">
+      <svg viewBox="0 0 120 18" width="120" height="18" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 9H46" stroke="#E295A7" stroke-opacity="0.45" stroke-width="0.8" />
+        <path d="M54 9C56.5 4.5 60 3 60 9C60 3 63.5 4.5 66 9C63.5 13.5 60 15 60 9C60 15 56.5 13.5 54 9Z" stroke="#E295A7" stroke-width="0.85" />
+        <path d="M74 9H116" stroke="#E295A7" stroke-opacity="0.45" stroke-width="0.8" />
+      </svg>
+    </div>
+
+    <!-- 3. MEMORY SCRAPBOOK GALLERY (Polaroid Frames) -->
+    <section class="gallery-section" aria-labelledby="gallery-heading">
+      <div class="container-editorial">
+        <header class="section-header reveal-item">
+          <p class="section-kicker" id="gallery-kicker">02 — Little Moments</p>
+          <h2 class="section-title" id="gallery-heading">ความทรงจำที่อยากเก็บไว้</h2>
+          <p class="section-subtitle" id="gallery-subtitle"></p>
+        </header>
+
+        <div id="polaroid-grid" class="polaroid-scrapbook" role="list">
+          <!-- Rendered dynamically from config.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Hairline section separator -->
+    <div class="section-divider" aria-hidden="true">
+      <svg viewBox="0 0 120 18" width="120" height="18" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 9H48" stroke="#E295A7" stroke-opacity="0.45" stroke-width="0.8" />
+        <circle cx="60" cy="9" r="3" stroke="#E295A7" stroke-width="0.9" fill="#FCEEF2" />
+        <path d="M72 9H116" stroke="#E295A7" stroke-opacity="0.45" stroke-width="0.8" />
+      </svg>
+    </div>
+
+    <!-- 4. INTERACTIVE BIRTHDAY CAKE & CANDLE WISH -->
+    <section class="cake-section" aria-labelledby="cake-heading">
+      <div class="container-narrow">
+        <header class="section-header reveal-item">
+          <p class="section-kicker" id="cake-kicker">03 — Make A Wish</p>
+          <h2 class="section-title" id="cake-heading">หลับตาแล้วอธิษฐานนะ</h2>
+          <p class="section-subtitle" id="cake-instruction"></p>
+        </header>
+
+        <div class="cake-stage reveal-item">
+          <button
+            type="button"
+            id="cake-interactive"
+            class="cake-button"
+            aria-label="เป่าเทียนวันเกิด"
+          >
+            <!-- Fine-line editorial ribbon birthday cake SVG -->
+            <svg class="cake-svg" viewBox="0 0 280 250" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="เค้กวันเกิดลายเส้นมินิมอล">
+              <!-- Soft blush halo behind cake -->
+              <ellipse cx="140" cy="158" rx="108" ry="66" fill="#FCEEF2" fill-opacity="0.65" />
+
+              <!-- Cake plate -->
+              <ellipse cx="140" cy="212" rx="102" ry="15" fill="#FFFDFD" stroke="#3D2E32" stroke-width="1.2" />
+              <ellipse cx="140" cy="211" rx="84" ry="9" stroke="#E295A7" stroke-opacity="0.55" stroke-width="0.9" />
+              <path d="M112 226C122 232 158 232 168 226" stroke="#3D2E32" stroke-width="1.1" stroke-linecap="round" />
+
+              <!-- Bottom tier -->
+              <path
+                d="M66 150C66 144 99 138 140 138C181 138 214 144 214 150V200C214 207 181 213 140 213C99 213 66 207 66 200V150Z"
+                fill="#FFFDFD"
+                stroke="#3D2E32"
+                stroke-width="1.25"
+              />
+              <!-- Bottom tier blush frosting swag -->
+              <path
+                d="M66 156C74 167 86 167 94 157C102 167 115 168 124 158C132 168 148 168 156 158C165 168 178 167 186 157C194 167 206 167 214 156"
+                stroke="#E295A7"
+                stroke-width="1.35"
+                stroke-linecap="round"
+                fill="#FCEEF2"
+                fill-opacity="0.85"
+              />
+              <!-- Delicate bottom piping dots -->
+              <circle cx="80" cy="202" r="2.2" fill="#E295A7" fill-opacity="0.6" />
+              <circle cx="100" cy="205" r="2.2" fill="#E295A7" fill-opacity="0.6" />
+              <circle cx="120" cy="207" r="2.2" fill="#E295A7" fill-opacity="0.6" />
+              <circle cx="140" cy="208" r="2.2" fill="#E295A7" fill-opacity="0.6" />
+              <circle cx="160" cy="207" r="2.2" fill="#E295A7" fill-opacity="0.6" />
+              <circle cx="180" cy="205" r="2.2" fill="#E295A7" fill-opacity="0.6" />
+              <circle cx="200" cy="202" r="2.2" fill="#E295A7" fill-opacity="0.6" />
+
+              <!-- Top tier -->
+              <path
+                d="M90 108C90 103 112 99 140 99C168 99 190 103 190 108V148C190 153 168 158 140 158C112 158 90 153 90 148V108Z"
+                fill="#FFFDFD"
+                stroke="#3D2E32"
+                stroke-width="1.25"
+              />
+              <!-- Top frosting surface -->
+              <ellipse cx="140" cy="108" rx="50" ry="10.5" fill="#FCEEF2" stroke="#3D2E32" stroke-width="1.15" />
+
+              <!-- Delicate coquette ribbon bow on front of top tier -->
+              <g class="cake-ribbon" stroke="#D47E93" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M140 132C132 125 123 125 122 131C121 136 130 138 140 133Z" fill="#FCEEF2" />
+                <path d="M140 132C148 125 157 125 158 131C159 136 150 138 140 133Z" fill="#FCEEF2" />
+                <path d="M139 134C135 141 132 146 128 150" />
+                <path d="M141 134C145 141 148 146 152 150" />
+                <circle cx="140" cy="133" r="2.1" fill="#E295A7" />
+              </g>
+
+              <!-- Three slender taper candles -->
+              <!-- Left candle -->
+              <g class="candle">
+                <rect x="109" y="64" width="7" height="41" rx="2.5" fill="#FFFDFD" stroke="#3D2E32" stroke-width="1.15" />
+                <path d="M110 74L115 78M110 86L115 90M110 98L115 101" stroke="#E295A7" stroke-width="0.95" stroke-linecap="round" />
+                <line x1="112.5" y1="59" x2="112.5" y2="64" stroke="#3D2E32" stroke-width="1.1" stroke-linecap="round" />
+                <!-- Flame -->
+                <g class="candle-flame flame-1">
+                  <ellipse cx="112.5" cy="50" rx="8.5" ry="11" fill="#FBE5D2" fill-opacity="0.55" />
+                  <path d="M112.5 39C116.5 45.5 117.5 52 112.5 56C107.5 52 108.5 45.5 112.5 39Z" fill="#F4B27A" />
+                  <path d="M112.5 45C114.6 48.5 115 52 112.5 54.5C110 52 110.4 48.5 112.5 45Z" fill="#FFF5E1" />
+                </g>
+                <!-- Smoke wisp (shown when blown) -->
+                <path class="candle-smoke smoke-1" d="M112.5 57C110 50 116 44 112 36C109 30 114 24 112 18" stroke="#9B878C" stroke-width="1.1" stroke-linecap="round" />
+              </g>
+
+              <!-- Center candle (slightly taller) -->
+              <g class="candle">
+                <rect x="136.5" y="54" width="7" height="53" rx="2.5" fill="#FCEEF2" stroke="#3D2E32" stroke-width="1.15" />
+                <path d="M137.5 66L142.5 70M137.5 80L142.5 84M137.5 94L142.5 98" stroke="#E295A7" stroke-width="0.95" stroke-linecap="round" />
+                <line x1="140" y1="49" x2="140" y2="54" stroke="#3D2E32" stroke-width="1.1" stroke-linecap="round" />
+                <!-- Flame -->
+                <g class="candle-flame flame-2">
+                  <ellipse cx="140" cy="40" rx="9" ry="12" fill="#FBE5D2" fill-opacity="0.6" />
+                  <path d="M140 28C144.3 35 145.3 42 140 46.5C134.7 42 135.7 35 140 28Z" fill="#F4B27A" />
+                  <path d="M140 34.5C142.2 38.5 142.7 42 140 44.8C137.3 42 137.8 38.5 140 34.5Z" fill="#FFF5E1" />
+                </g>
+                <!-- Smoke wisp -->
+                <path class="candle-smoke smoke-2" d="M140 47C143 39 136 33 141 25C144 19 138 13 140 8" stroke="#9B878C" stroke-width="1.1" stroke-linecap="round" />
+              </g>
+
+              <!-- Right candle -->
+              <g class="candle">
+                <rect x="164" y="64" width="7" height="41" rx="2.5" fill="#FFFDFD" stroke="#3D2E32" stroke-width="1.15" />
+                <path d="M165 74L170 78M165 86L170 90M165 98L170 101" stroke="#E295A7" stroke-width="0.95" stroke-linecap="round" />
+                <line x1="167.5" y1="59" x2="167.5" y2="64" stroke="#3D2E32" stroke-width="1.1" stroke-linecap="round" />
+                <!-- Flame -->
+                <g class="candle-flame flame-3">
+                  <ellipse cx="167.5" cy="50" rx="8.5" ry="11" fill="#FBE5D2" fill-opacity="0.55" />
+                  <path d="M167.5 39C171.5 45.5 172.5 52 167.5 56C162.5 52 163.5 45.5 167.5 39Z" fill="#F4B27A" />
+                  <path d="M167.5 45C169.6 48.5 170 52 167.5 54.5C165 52 165.4 48.5 167.5 45Z" fill="#FFF5E1" />
+                </g>
+                <!-- Smoke wisp -->
+                <path class="candle-smoke smoke-3" d="M167.5 57C170 50 164 44 168 36C171 30 166 24 168 18" stroke="#9B878C" stroke-width="1.1" stroke-linecap="round" />
+              </g>
+            </svg>
+          </button>
+
+          <div class="cake-actions">
+            <button type="button" id="blow-btn" class="editorial-btn">เป่าเทียนอธิษฐาน</button>
+          </div>
+
+          <div id="wish-message" class="wish-message" aria-live="polite" hidden>
+            <h3 class="wish-granted-title" id="wish-granted-title"></h3>
+            <p class="wish-granted-text" id="wish-granted-text"></p>
+            <button type="button" id="relight-btn" class="editorial-link-btn">จุดเทียนอีกครั้ง</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. EDITORIAL FOOTER -->
+    <footer class="site-footer">
+      <div class="container-narrow">
+        <div class="footer-ornament" aria-hidden="true">
+          <svg viewBox="0 0 64 20" width="64" height="20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2 10H22M42 10H62" stroke="#E295A7" stroke-opacity="0.5" stroke-width="0.8" />
+            <path d="M32 5.5C33.8 2.8 38 3.6 38 7.2C38 11 32 15 32 15C32 15 26 11 26 7.2C26 3.6 30.2 2.8 32 5.5Z" stroke="#E295A7" stroke-width="1" fill="#FCEEF2" />
+          </svg>
+        </div>
+        <p class="footer-closing" id="footer-closing"></p>
+        <p class="footer-meta">
+          <span id="footer-colophon"></span>
+          <span class="meta-dot" aria-hidden="true"></span>
+          <span id="footer-date"></span>
+        </p>
+        <button type="button" id="replay-envelope-btn" class="editorial-link-btn footer-replay-btn">
+          เปิดซองจดหมายอีกครั้ง
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ======================================================================
+       CLEAN LIGHTBOX MODAL
+       ====================================================================== -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="ดูรูปภาพขนาดเต็ม" hidden>
+    <div class="lightbox-backdrop" data-close-lightbox></div>
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="ปิดหน้าต่างรูปภาพ">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M6 6L18 18M18 6L6 18" stroke-linecap="round" />
+        </svg>
+      </button>
+
+      <button type="button" class="lightbox-nav prev" id="lightbox-prev" aria-label="รูปก่อนหน้า">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4">
+          <path d="M15 5L8 12L15 19" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+
+      <figure class="lightbox-figure">
+        <div class="lightbox-frame">
+          <img id="lightbox-img" src="" alt="">
+        </div>
+        <figcaption class="lightbox-caption-wrap">
+          <span class="lightbox-date" id="lightbox-date"></span>
+          <p class="lightbox-caption" id="lightbox-caption"></p>
+          <p class="lightbox-note" id="lightbox-note"></p>
+        </figcaption>
+      </figure>
+
+      <button type="button" class="lightbox-nav next" id="lightbox-next" aria-label="รูปถัดไป">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4">
+          <path d="M9 5L16 12L9 19" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MINIMAL FLOATING CONTROLS (Music Player + Optional Live Photo Uploader)
+       ====================================================================== -->
+  <div class="floating-controls" id="floating-controls">
+    <!-- Minimal Music Player -->
+    <button type="button" id="music-toggle" class="floating-pill music-pill" aria-pressed="false" aria-label="เปิดหรือปิดเพลงพื้นหลัง">
+      <span class="music-bars" aria-hidden="true">
+        <i></i><i></i><i></i>
+      </span>
+      <span class="pill-label" id="music-label">Our Song</span>
+    </button>
+
+    <!-- Discreet Live Photo Uploader Trigger (hideable via config.js or URL) -->
+    <button type="button" id="photo-editor-toggle" class="floating-pill editor-pill" aria-label="จัดการและอัปโหลดรูปภาพ" hidden>
+      <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+        <rect x="2.5" y="4" width="15" height="12" rx="2" />
+        <circle cx="7.2" cy="8.2" r="1.3" />
+        <path d="M3.5 14.5L8.2 10.2L11.5 13L14 10.8L16.8 14.5" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <span class="pill-label">จัดการรูปภาพ</span>
+    </button>
+  </div>
+
+  <!-- ======================================================================
+       LIVE PHOTO UPLOADER & CROP/DOWNLOAD DRAWER
+       ====================================================================== -->
+  <aside id="photo-drawer" class="photo-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="drawer-backdrop" data-close-drawer></div>
+    <div class="drawer-panel">
+      <header class="drawer-header">
+        <div>
+          <p class="drawer-kicker">Live Photo Studio</p>
+          <h2 class="drawer-title" id="drawer-title">อัปโหลดและปรับขนาดรูปภาพ</h2>
+        </div>
+        <button type="button" class="drawer-close" id="drawer-close" aria-label="ปิดหน้าต่างจัดการรูปภาพ">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M6 6L18 18M18 6L6 18" stroke-linecap="round" />
+          </svg>
+        </button>
+      </header>
+
+      <div class="drawer-intro">
+        <p>
+          เลือกรูปจากเครื่องเพื่อพรีวิวบนหน้าเว็บทันที ระบบจะครอปและจัดขนาดให้อัตโนมัติ
+          (<strong>2000×900 px</strong> สำหรับแบนเนอร์ และ <strong>1200×1500 px</strong> สำหรับรูปความทรงจำ)
+          แล้วกด <strong>ดาวน์โหลด</strong> เพื่อนำไปวางทับในโฟลเดอร์ <code>images/</code> ก่อนขึ้นเว็บจริงได้ทันที
+        </p>
+      </div>
+
+      <div id="photo-slots-list" class="photo-slots-list">
+        <!-- Populated dynamically by app.js -->
+      </div>
+
+      <footer class="drawer-footer">
+        <div class="drawer-footer-actions">
+          <button type="button" id="hide-editor-btn" class="drawer-btn subtle">
+            ซ่อนปุ่มนี้ (โหมดส่งให้แฟน)
+          </button>
+          <button type="button" id="reset-all-photos-btn" class="drawer-btn danger-subtle">
+            รีเซ็ตรูปทั้งหมด
+          </button>
+        </div>
+        <p class="drawer-tip">
+          เมื่อต้องการซ่อนถาวร ให้ตั้งค่า <code>showPhotoEditor: false</code> ในไฟล์ <code>config.js</code>
+          (หรือเติม <code>?edit=1</code> ท้าย URL หากต้องการเปิดกลับมาแก้ไขภายหลัง)
+        </p>
+      </footer>
+    </div>
+  </aside>
+
+  <!-- Subtle status toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Background audio element (loads music/bgm.mp3 when present) -->
+  <audio id="bgm-audio" loop preload="none"></audio>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
