@@ -233,6 +233,11 @@
       opening = true;
       trigger.classList.add("is-opening");
 
+      // Automatically start the birthday song on the user's envelope tap
+      if (!isMusicPlaying && CONFIG.music?.enabled !== false) {
+        startBackgroundMusic({ fromEnvelope: true });
+      }
+
       window.setTimeout(() => {
         screen.classList.add("is-hidden");
         document.body.classList.remove("envelope-locked");
@@ -515,30 +520,71 @@
 
     if (CONFIG.music?.file) {
       audio.src = CONFIG.music.file;
-      audio.volume = 0.45;
+      audio.volume = 0.55;
+      audio.load();
     }
 
-    toggleBtn.addEventListener("click", async () => {
+    audio.addEventListener("error", () => {
+      usingMusicBoxFallback = true;
+    });
+
+    audio.addEventListener("play", () => {
+      isMusicPlaying = true;
+      updateMusicUI(toggleBtn, true);
+    });
+
+    audio.addEventListener("pause", () => {
+      if (!musicBoxTimer) {
+        isMusicPlaying = false;
+        updateMusicUI(toggleBtn, false);
+      }
+    });
+
+    toggleBtn.addEventListener("click", () => {
       if (isMusicPlaying) {
         stopMusic(audio, toggleBtn);
         return;
       }
+      startBackgroundMusic({ fromEnvelope: false });
+    });
+  }
 
-      // First try playing user's music/bgm.mp3
-      if (CONFIG.music?.file && !usingMusicBoxFallback) {
-        try {
-          await audio.play();
-          isMusicPlaying = true;
-          updateMusicUI(toggleBtn, true);
+  async function startBackgroundMusic({ fromEnvelope = false } = {}) {
+    const toggleBtn = $("music-toggle");
+    const audio = $("bgm-audio");
+    if (!toggleBtn || !audio || CONFIG.music?.enabled === false) return;
+
+    // First try playing user's music file (music/bgm.mp3)
+    if (CONFIG.music?.file && !usingMusicBoxFallback) {
+      try {
+        if (!audio.src) {
+          audio.src = CONFIG.music.file;
+          audio.load();
+        }
+        await audio.play();
+        isMusicPlaying = true;
+        updateMusicUI(toggleBtn, true);
+        return;
+      } catch (err) {
+        // Autoplay restriction or transient abort: keep MP3 ready without switching to music box
+        if (err && (err.name === "NotAllowedError" || err.name === "AbortError")) {
+          if (!fromEnvelope) {
+            showToast("แตะปุ่มเพลงอีกครั้งเพื่อเริ่มเล่นเพลง");
+          }
           return;
-        } catch (_err) {
-          // If file does not exist yet, gracefully fall back to delicate music box
+        }
+        // Only fall back to music box if the audio file truly failed to load / is unsupported
+        if (audio.error || (err && err.name === "NotSupportedError")) {
           usingMusicBoxFallback = true;
+        } else {
+          return;
         }
       }
+    }
 
+    if (!fromEnvelope) {
       startMusicBoxFallback(toggleBtn);
-    });
+    }
   }
 
   function stopMusic(audio, toggleBtn) {
